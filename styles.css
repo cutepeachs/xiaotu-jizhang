@@ -221,3 +221,90 @@ footer{font-size:9px;color:#a59b92}
 @media(prefers-reduced-motion:reduce){.primary-button,.analysis-tabbar:before,.progress-track>span{transition:none!important}}
 /* Keep only useful microcopy visible; remove ornamental explanations from the reading flow. */
 .helper-text,.section-intro p,.privacy-note{display:none!important}
+/* iPhone modal and action-menu ergonomics */
+@media(max-width:580px){.modal{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y}.modal::-webkit-scrollbar{display:none}#entryDialog[open]{position:fixed;z-index:100;max-width:calc(100vw - 20px);overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#entryDialog form{min-width:0}#entryDialog .modal-actions{z-index:4}.context-menu{z-index:120;max-width:calc(100vw - 16px);max-height:calc(100dvh - 120px);overflow-y:auto;overscroll-behavior:contain}.context-menu button{min-height:44px}.account-card .drag-handle,.goal-card .goal-drag{display:none!important}.account-card-top{gap:8px}.account-actions{gap:5px}.account-actions button{min-height:40px;min-width:40px}}
+@supports selector(html:has(dialog[open])){html:has(dialog[open]){overflow:hidden;overscroll-behavior:none}}
+
+/* Goal price comparison */
+.goal-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px}
+.goal-card-actions button{min-height:36px;border:1px solid #eee5de;border-radius:9px;background:#fffaf6;color:#987b72;font-size:10px;touch-action:manipulation}
+.goal-card-actions .goal-compare-action{grid-column:1/-1;min-height:34px;background:#fff8e9;border-color:#f0e6cc;color:#927a4d;text-align:left;padding:7px 10px;white-space:normal}
+.goal-compare-dialog{max-height:min(88dvh,760px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.goal-compare-summary{margin:0 0 12px;padding:11px 13px;border-radius:11px;background:#fbf4ed;color:#8b746b;font-size:11px;line-height:1.55}
+.goal-comparison-list{display:grid;gap:8px;max-height:30vh;overflow-y:auto;overscroll-behavior:contain;margin-bottom:14px}
+.goal-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start;padding:11px 12px;border:1px solid #eee8e1;border-radius:12px;background:#fffdfa}
+.goal-quote.is-lowest{border-color:#e3d8bc;background:#fffaf0}
+.goal-quote-main{min-width:0;display:grid;gap:4px}
+.goal-quote-title{display:flex;align-items:center;gap:6px;min-width:0;color:#5f5751;font-size:12px;font-weight:650;overflow-wrap:anywhere}
+.goal-quote-title>span{flex:none;padding:2px 6px;border-radius:99px;background:#f3e8c9;color:#927a49;font-size:9px;font-weight:600}
+.goal-quote-main small{color:#a49a91;font-size:9px}
+.goal-quote-link{width:max-content;color:#a16f70;font-size:10px;text-decoration:none}
+.goal-quote>strong{color:#765b52;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.goal-quote-actions{grid-column:1/-1;display:flex;justify-content:flex-end;gap:6px}
+.goal-quote-actions button,.goal-comparison-cancel{min-width:44px;min-height:34px;padding:5px 9px;border:1px solid #eee5de;border-radius:8px;background:#fff;color:#927c71;font-size:10px;touch-action:manipulation}
+.goal-quote-empty{padding:15px 12px;border:1px dashed #e9dfd7;border-radius:11px;color:#a49a91;font-size:10px;text-align:center}
+.goal-comparison-form-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 9px;color:#78685f;font-size:11px}
+.goal-comparison-cancel[hidden]{display:none}
+#goalComparisonForm .field{margin:0 0 10px}
+.goal-compare-dialog>.form-hint{margin-bottom:0;font-size:9px}
+@media(max-width:580px){.goal-card-actions{gap:5px;margin-top:9px}.goal-card-actions button{min-height:40px;font-size:10px}.goal-card-actions .goal-compare-action{min-height:38px}.goal-compare-dialog{position:fixed;inset:auto 10px calc(8px + env(safe-area-inset-bottom));width:auto;max-width:none;max-height:calc(var(--app-viewport-height,100dvh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);margin:0 auto;padding:16px 15px}.goal-comparison-list{max-height:24vh}.goal-quote{padding:10px}.goal-compare-dialog .modal-actions{position:sticky;bottom:0;padding:8px 0 2px;background:linear-gradient(transparent,#fffdf9 24%);z-index:2}}
+
+/* Visual polish: coherent warm palette and compact app-like hierarchy */
+:root{--cream:#faf8f4;--paper:#fffefd;--pink:#f2dcd8;--pink-deep:#c9878a;--pink-wash:#fbf1ef;--yellow:#f4ebd1;--yellow-wash:#fbf7eb;--green:#bdcbb5;--green-dark:#71816b;--green-wash:#f1f4ee;--ink:#474744;--muted:#918c86;--line:#eee9e2;--shadow:0 4px 18px #57483b0d;--font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans SC',sans-serif}
+body,body[data-skin]{background:var(--cream);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.5}
+body[data-skin="rose"]{--pink:#f2dcd8;--pink-deep:#c9878a;--pink-wash:#fbf1ef;--yellow:#f4ebd1;--green:#bdcbb5}
+body[data-skin="sage"]{--pink:#e6eee2;--pink-deep:#83967c;--pink-wash:#f1f4ee;--yellow:#f3eedc;--green:#b9cbb3}
+body[data-skin="lavender"]{--pink:#e9e3ef;--pink-deep:#9684a7;--pink-wash:#f5f1f7;--yellow:#f3eddf;--green:#c4cbb9}
+body[data-skin="honey"]{--pink:#f2e4d1;--pink-deep:#b88d63;--pink-wash:#faf4e9;--yellow:#f5edcf;--green:#c2c7a9}
+.page-top .eyebrow,.page-top .page-subtitle,.panel-kicker{display:none!important}
+.page-top h1{font-size:24px;line-height:1.25;font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+.command-trigger,.density-toggle{display:none!important}
+.primary-button,body[data-skin] .primary-button{background:var(--pink-deep);color:#fff;border:0;box-shadow:0 3px 10px color-mix(in srgb,var(--pink-deep) 18%,transparent);border-radius:12px;font-size:12px;min-height:42px;transition:background-color .18s,transform .18s}
+.month-select>button:nth-child(2){background:#fff;border:1px solid var(--line);color:#68635d;border-radius:11px}
+.panel,body[data-skin] .panel,body[data-skin] .recent-panel,body[data-skin] .mini-analysis,body[data-skin] .asset-history{background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}
+.summary-income{background:#f1f4ed;border-color:#e8ede3}.summary-expense{background:#faf0ee;border-color:#f1e6e3}.summary-balance{background:#faf6e9;border-color:#f0eadb}
+.summary-card>strong,.asset-hero strong,.asset-teaser strong,.transaction-amount{font-variant-numeric:tabular-nums}
+.goal-card,.goal-card:nth-child(n),.account-card,.account-card:nth-child(n){color:var(--ink);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}
+.goal-card:nth-child(3n+1),.account-card:nth-child(3n+1){background:#fbf6f2}.goal-card:nth-child(3n+2),.account-card:nth-child(3n+2){background:#fbf8ef}.goal-card:nth-child(3n),.account-card:nth-child(3n){background:#f4f6f1}
+.goal-card .progress-track>span{background:var(--pink-deep)}
+/* A quiet bottom dock: visible labels, safe area, no dark/high-saturation slab. */
+@media(max-width:580px){
+ .sidebar,body[data-skin] .sidebar{height:calc(66px + env(safe-area-inset-bottom));inset:auto 0 0;width:100%;max-width:none;transform:none;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--line);border-radius:0;background:#fffdfaf2;box-shadow:0 -4px 18px #5a49350a;backdrop-filter:blur(14px);flex-direction:row;align-items:center}
+ .main-nav{width:100%;display:flex;flex-direction:row;justify-content:space-around;gap:2px}
+ .nav-item,.nav-item.active{width:auto;min-width:0;min-height:52px;flex:1;padding:4px 1px;display:flex;flex-direction:column;justify-content:center;gap:3px;border-radius:13px;background:transparent;color:#918a83;font-size:8px;font-weight:550;transform:none}
+ .nav-item>span{font-size:17px;width:auto;line-height:1}
+ .nav-item.active{background:var(--pink-wash);color:var(--pink-deep);box-shadow:none}
+ .main-area{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ .goals-grid,.accounts-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .goal-card{min-height:155px;padding:12px}
+ .goal-card-actions button{min-height:42px}
+ .goal-card-actions .goal-compare-action{min-height:40px}
+ .goal-compare-dialog{position:fixed;inset:auto 10px calc(8px + env(safe-area-inset-bottom));width:auto;max-width:none;max-height:calc(var(--app-viewport-height,100dvh) - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 16px);margin:0 auto;padding:16px 15px}
+ .goal-comparison-list{max-height:24vh}
+ .modal-head{background:var(--paper)}
+ .analysis-tabbar{top:calc(env(safe-area-inset-top) + 53px)}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom));max-width:calc(100vw - 28px)}
+}
+@media(hover:none){.goal-card:hover,.account-card:hover,.summary-card:hover{transform:none!important;box-shadow:var(--shadow)!important}}
+@media(prefers-reduced-motion:reduce){.primary-button,.goal-card,.account-card,.progress-track>span,.analysis-tabbar:before{transition:none!important}}
+
+/* Chart accents use the same soft family as the rest of the ledger. */
+.bill-summary-strip>span:nth-child(1){background:#f8f1df;color:#736544}
+.bill-summary-strip>span:nth-child(2){background:#f7e9e7;color:#956e6c}
+.bill-summary-strip>span:nth-child(3){background:#eee9f3;color:#756b80}
+:focus-visible{outline:2px solid var(--pink-deep)!important;outline-offset:3px;border-radius:8px}
+.account-deck{display:flex;flex-direction:column;gap:0;max-height:min(66vh,620px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-snap-type:y mandatory;padding:8px 4px 12px;scrollbar-width:thin}
+.account-deck .account-card{position:relative;flex:none;min-height:168px;scroll-snap-align:start}
+.account-deck .account-card+.account-card{margin-top:-24px}
+@media(max-width:580px){.account-deck{max-height:min(58vh,520px)}.account-deck .account-card{min-height:162px}.account-deck .account-card+.account-card{margin-top:-22px}}
+@media(max-width:580px){.modal input,.modal select,.modal textarea{font-size:16px!important}}
+.goals-grid .goal-card:nth-child(n),.accounts-grid .account-card:nth-child(n){color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+.goals-grid .goal-card:nth-child(3n+1),.accounts-grid .account-card:nth-child(3n+1){background:#fbf6f2;color:var(--ink)}
+.goals-grid .goal-card:nth-child(3n+2),.accounts-grid .account-card:nth-child(3n+2){background:#fbf8ef;color:var(--ink)}
+.goals-grid .goal-card:nth-child(3n),.accounts-grid .account-card:nth-child(3n){background:#f4f6f1;color:var(--ink)}
+body[data-skin] .budget-detail,body[data-skin] .budget-detail .budget-alert{background:#fffefd;color:var(--ink);border-color:var(--line)}
+body[data-skin] .budget-detail .panel-kicker,body[data-skin] .budget-detail h2,body[data-skin] .budget-detail .budget-large,body[data-skin] .budget-detail .budget-numbers{color:var(--ink)}
+body[data-skin] .budget-detail .budget-alert{background:var(--yellow-wash);color:#766b58}
+@media(min-width:581px){.command-trigger{display:inline-flex!important;align-items:center;gap:7px;min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:#fffefd;color:#877b73;font-size:12px}.command-trigger kbd{padding:2px 5px;border-radius:5px;background:#f5f1ed;color:#9c8d84;font-size:9px}.command-trigger:hover{background:var(--pink-wash)}.density-toggle{display:none!important}}
+
+.goal-history-expand{border-color:#e9e2da!important}.goal-history-expand summary{color:#8e7d72}
